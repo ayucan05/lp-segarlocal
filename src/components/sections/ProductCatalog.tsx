@@ -61,7 +61,7 @@ export function ProductCatalog({ products }: { products: ProductWithAsset[] }) {
       </p>
 
       {filtered.length > 0 ? (
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} />

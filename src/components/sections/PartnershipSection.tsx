@@ -1,37 +1,13 @@
-import {
-  ArrowUpRight,
-  ChefHat,
-  Coffee,
-  Handshake,
-  Info,
-  Sprout,
-  Store,
-  Users,
-  UtensilsCrossed,
-} from "lucide-react";
-import {
-  partnerBrands,
-  partnerships,
-  showPartnerShowcase,
-  type PartnerBrandIcon,
-  type PartnershipIcon,
-} from "@/data/site";
+import { ArrowUpRight, Handshake, Info, Sprout, Store, Users } from "lucide-react";
+import { partnerships, showPartnerShowcase, type PartnershipIcon } from "@/data/site";
 import { getPartnershipMessage, getWhatsAppUrl } from "@/lib/whatsapp";
+import { PartnerLogoCarousel } from "@/components/ui/PartnerLogoCarousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 const icons: Record<PartnershipIcon, typeof Sprout> = {
   sprout: Sprout,
   store: Store,
-  users: Users,
-};
-
-const brandIcons: Record<PartnerBrandIcon, typeof UtensilsCrossed> = {
-  utensils: UtensilsCrossed,
-  coffee: Coffee,
-  "chef-hat": ChefHat,
-  store: Store,
-  sprout: Sprout,
   users: Users,
 };
 
@@ -85,44 +61,23 @@ export function PartnershipSection() {
           })}
         </ul>
 
-        {showPartnerShowcase && partnerBrands.length > 0 && (
-          <div className="mt-14 rounded-3xl border border-border bg-surface p-6 shadow-soft sm:p-8 lg:p-10">
-            <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
-                  Pelanggan &amp; Mitra
-                </p>
-                <h3 className="mt-1 text-2xl sm:text-3xl">Brand Kuliner &amp; Mitra Kami</h3>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-harvest-yellow bg-soft-yellow px-3 py-1 text-xs font-bold text-deep-green">
+        {showPartnerShowcase && (
+          <div className="mt-14">
+            <div className="flex flex-col items-center gap-3 text-center">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">Pelanggan &amp; Mitra</p>
+              <h3 className="text-2xl sm:text-3xl">Brand Kuliner &amp; Mitra Kami</h3>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-harvest-yellow bg-soft-yellow px-3 py-1 text-xs font-bold text-deep-green">
                 <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                Data contoh
+                Logo contoh
               </span>
             </div>
 
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {partnerBrands.map((brand) => {
-                const BrandIcon = brandIcons[brand.icon];
-                return (
-                  <li
-                    key={brand.name}
-                    className="flex items-center gap-4 rounded-2xl border border-border bg-cream/70 p-4 transition-colors hover:border-leaf-green/40 hover:bg-soft-yellow/40"
-                  >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-green shadow-soft">
-                      <BrandIcon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-bold text-text-primary">{brand.name}</p>
-                      <p className="text-xs font-medium text-text-muted">{brand.category}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="mt-8">
+              <PartnerLogoCarousel />
+            </div>
 
-            <p className="mt-6 text-center text-xs text-text-muted sm:text-left">
-              * Daftar pelanggan dan brand kuliner di atas merupakan data contoh (placeholder) dan dapat diganti
-              dengan nama atau logo mitra asli.
+            <p className="mt-4 text-center text-xs text-text-muted">
+              * Logo di atas merupakan placeholder dan akan diganti dengan logo mitra asli.
             </p>
           </div>
         )}

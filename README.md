@@ -23,10 +23,10 @@ npm run typecheck  # TypeScript
 | Email `halo@segarlokal.id` | `src/data/site.ts` → `siteConfig.email` |
 | Tautan sosial (saat ini nonaktif) | `src/data/site.ts` → `socialLinks` |
 | Testimoni contoh | `src/data/site.ts` → `testimonials` (sembunyikan: `showTestimonials = false`) |
-| Pelanggan & brand kuliner mitra contoh | `src/data/site.ts` → `partnerBrands` (sembunyikan: `showPartnerShowcase = false`) |
+| Logo pelanggan & brand kuliner mitra contoh | `src/data/site.ts` → `partnerBrands` & `public/images/partners/` (sembunyikan: `showPartnerShowcase = false`) |
 | Draf contoh Visi & Misi | `src/data/site.ts` → `visionMission` |
 | Produk & harga contoh | `src/data/products.ts` |
-| Foto hero, kebun & produk (gambar AI contoh) | `public/images/` |
+| Foto hero & produk (gambar AI contoh) | `public/images/` |
 | Domain untuk metadata SEO | `src/app/layout.tsx` → `metadataBase` |
 
 ## Fallback gambar

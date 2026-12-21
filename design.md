@@ -181,12 +181,15 @@ Hindari angka statistik yang tidak tersedia.
 
 ### E. Tentang Segar Lokal
 
--   Layout foto kebun/panen di satu sisi, teks di sisi lain.
+-   Tanpa foto/gambar. Layout dua kolom pada desktop:
+    -   **Kiri:** eyebrow `Tentang Kami`, judul, copy, poin nilai
+        brand, dan CTA.
+    -   **Kanan:** kartu **Visi** dan **Misi** yang ditumpuk vertikal.
+    -   Mobile/tablet: 1 kolom; teks lebih dulu, lalu Visi & Misi.
 -   Judul: **Mengenal Segar Lokal.id**
 -   Copy:
     `Kami percaya bahan pangan yang baik berawal dari pilihan yang tepat. Segar Lokal.id hadir untuk mendekatkan pilihan hasil lokal dengan orang-orang yang membutuhkannya, mulai dari dapur rumah hingga kebutuhan usaha kuliner.`
--   **Visi & Misi:** tampilkan dua kartu berdampingan (1 kolom pada
-    mobile, 2 kolom pada tablet/desktop) di bawah pengenalan brand:
+-   **Visi & Misi** (kolom kanan, dua kartu ditumpuk):
     -   **Visi:**
         `Menjadi pilihan terpercaya yang mendekatkan hasil pangan segar lokal ke setiap dapur rumah maupun usaha kuliner.`
     -   **Misi:**
@@ -206,8 +209,9 @@ dapat disesuaikan sebelum publikasi.
     `Lihat beberapa contoh produk yang dapat menjadi pilihan untuk kebutuhan dapurmu.`
 -   Kategori filter: Semua, Sayuran Daun, Sayuran Buah, Umbi & Akar,
     Lainnya.
--   Grid produk 3 kolom desktop, 2 kolom tablet, 1--2 kolom mobile
-    sesuai lebar.
+-   Grid produk 4 kartu per baris di desktop (`lg`), 2 kolom tablet,
+    1 kolom mobile. Karena kartu lebih ramping, harga ditampilkan di
+    atas dan tombol `Tanya Produk` dibuat selebar kartu.
 -   Setiap kartu menampilkan gambar, nama, kategori, deskripsi singkat,
     harga dummy, dan tombol `Tanya Produk`.
 -   Beri label kecil `Data contoh` di area katalog atau catatan di
@@ -248,13 +252,22 @@ yang ingin tumbuh bersama Segar Lokal.id.
 -   Setiap kartu dilengkapi tombol CTA ringan (atau satu CTA utama di
     bawah grid) `Ajukan Kemitraan via WhatsApp` yang membuka WhatsApp
     dengan pesan khusus kemitraan.
--   **Sub-bagian Pelanggan & Brand Kuliner Mitra Kami:** tampilkan grid
-    contoh pelanggan dan brand kuliner mitra (misalnya restoran, kafe,
-    katering, usaha kuliner, kelompok tani, dan komunitas) di dalam
-    section Kemitraan.
-    -   Gunakan nama contoh/placeholder generik dan beri label
-        `Data contoh` serta catatan singkat bahwa daftar ini merupakan
-        placeholder sebelum diisi nama/logo mitra asli.
+-   **Sub-bagian Pelanggan & Brand Kuliner Mitra Kami:** tampilkan
+    **carousel logo** pelanggan dan brand kuliner mitra di dalam section
+    Kemitraan.
+    -   Hanya logo yang terlihat (tanpa nama/kategori sebagai teks);
+        nama mitra cukup dipakai sebagai `alt` gambar.
+    -   Carousel bergerak otomatis secara horizontal dan berulang
+        (marquee/infinite loop), berhenti saat di-hover atau difokus,
+        dengan efek fade di tepi kiri-kanan.
+    -   Logo tampil grayscale/redup secara default dan berwarna saat
+        di-hover.
+    -   Untuk pengguna `prefers-reduced-motion`, animasi dimatikan dan
+        deretan logo dapat digulir manual.
+    -   Simpan logo di `public/images/partners/`. Gunakan logo
+        placeholder generik dan beri label `Data contoh` serta catatan
+        singkat bahwa logo merupakan placeholder sebelum diganti logo
+        mitra asli.
     -   Jangan mencantumkan nama brand, restoran, atau perusahaan nyata
         tanpa izin.
     -   Sediakan pengaturan data (misalnya `showPartnerShowcase`) agar
@@ -283,25 +296,25 @@ Pelanggan Contoh 03
 Jika ingin menghindari testimoni fiktif pada versi publik, siapkan
 section ini sebagai komponen yang mudah dinonaktifkan melalui data.
 
-### K. FAQ
+> Section FAQ ditiadakan. Pertanyaan pengunjung diarahkan langsung ke
+> WhatsApp melalui CTA yang tersedia.
 
-Gunakan accordion sederhana: 1. Produk apa saja yang tersedia? 2.
-Bagaimana cara menanyakan harga dan ketersediaan? 3. Apakah bisa untuk
-kebutuhan usaha? 4. Bagaimana cara melakukan pemesanan?
+### K. Footer dan kontak
 
-Jawaban harus bersifat umum dan mengarahkan pengunjung untuk konfirmasi
-langsung melalui WhatsApp. Jangan menjanjikan wilayah pengiriman atau
-minimum order tertentu.
+Footer dibuat **ringkas dan rapat**, tanpa ruang kosong berlebih:
 
-### L. Footer dan kontak
-
--   Logo.
--   Deskripsi satu kalimat.
--   Navigasi cepat.
+-   Padding vertikal kecil (sekitar `py-10`), logo ukuran kecil
+    (± 48--56px).
+-   Desktop: satu baris 3 kolom --- (1) logo + deskripsi satu kalimat +
+    ikon sosial, (2) navigasi cepat dalam bentuk tautan horizontal yang
+    dapat wrap, (3) kontak dalam bentuk daftar baris sederhana (ikon +
+    teks), bukan kartu besar.
+-   Mobile: kolom ditumpuk dengan jarak rapat.
 -   Kontak dummy: WhatsApp `6281234567890`, email `halo@segarlokal.id`.
 -   Tautan sosial dummy boleh disediakan sebagai placeholder, tetapi
     jangan mengarang akun aktif.
--   Copyright: `© 2026 Segar Lokal.id. Seluruh hak cipta dilindungi.`
+-   Bar copyright tipis di bawah:
+    `© 2026 Segar Lokal.id. Seluruh hak cipta dilindungi.`
 
 ------------------------------------------------------------------------
 
@@ -478,13 +491,14 @@ export const partnerships = [
 // Data contoh pelanggan & brand kuliner mitra (ganti sebelum publikasi)
 export const showPartnerShowcase = true;
 
+// Hanya logo yang ditampilkan; `name` dipakai sebagai alt text.
 export const partnerBrands = [
-  { name: "Dapur Nusantara Contoh", category: "Restoran" },
-  { name: "Kopi & Bistro Contoh", category: "Kafe" },
-  { name: "Katering Sehat Contoh", category: "Katering" },
-  { name: "Warung Segar Contoh", category: "Usaha Kuliner" },
-  { name: "Kelompok Tani Contoh", category: "Mitra Petani" },
-  { name: "Komunitas Dapur Contoh", category: "Komunitas" },
+  { name: "Restoran Mitra Contoh", logo: "/images/partners/mitra-01.svg" },
+  { name: "Kafe Mitra Contoh", logo: "/images/partners/mitra-02.svg" },
+  { name: "Katering Mitra Contoh", logo: "/images/partners/mitra-03.svg" },
+  { name: "Usaha Kuliner Mitra Contoh", logo: "/images/partners/mitra-04.svg" },
+  { name: "Kelompok Tani Mitra Contoh", logo: "/images/partners/mitra-05.svg" },
+  { name: "Komunitas Mitra Contoh", logo: "/images/partners/mitra-06.svg" },
 ];
 
 export const benefits = [
@@ -527,29 +541,6 @@ export const testimonials = [
     role: "Data testimoni dummy",
   },
 ];
-
-export const faqs = [
-  {
-    question: "Produk apa saja yang tersedia?",
-    answer:
-      "Silakan lihat katalog contoh pada website. Untuk daftar produk yang tersedia saat ini, hubungi tim Segar Lokal.id.",
-  },
-  {
-    question: "Bagaimana cara menanyakan harga dan ketersediaan?",
-    answer:
-      "Klik tombol WhatsApp dan kirim produk serta jumlah kebutuhan. Tim dapat membantu memberikan informasi lebih lanjut.",
-  },
-  {
-    question: "Apakah bisa untuk kebutuhan usaha?",
-    answer:
-      "Silakan sampaikan jenis usaha dan kebutuhan produk melalui WhatsApp agar dapat didiskusikan lebih lanjut.",
-  },
-  {
-    question: "Bagaimana cara melakukan pemesanan?",
-    answer:
-      "Mulai dengan menghubungi tim melalui WhatsApp untuk mengonfirmasi produk, harga, dan detail pesanan.",
-  },
-];
 ```
 
 ------------------------------------------------------------------------
@@ -562,7 +553,8 @@ export const faqs = [
 4.  Tombol `Tanya Produk` membuka WhatsApp dengan pesan yang sudah
     berisi nama produk.
 5.  Tombol WhatsApp umum membuka chat dengan pesan default.
-6.  FAQ accordion dapat dibuka dan ditutup.
+6.  Carousel logo mitra berjalan otomatis, berhenti saat hover/fokus,
+    dan menghormati `prefers-reduced-motion`.
 7.  Tombol CTA mengarah ke section atau WhatsApp yang sesuai, termasuk
     CTA kemitraan dengan pesan WhatsApp khusus kemitraan.
 8.  Semua link placeholder diberi `href` yang aman atau dinonaktifkan;
@@ -593,7 +585,8 @@ segarlokal-landing/
 │   └── images/
 │       ├── segarlokal-logo.jpg
 │       ├── hero-vegetables.jpg
-│       ├── local-farm.jpg
+│       ├── partners/
+│       │   └── mitra-01.svg … mitra-06.svg   (logo placeholder)
 │       └── products/
 │           ├── selada.jpg
 │           ├── pakcoy.jpg
@@ -620,7 +613,6 @@ segarlokal-landing/
 │   │   │   ├── HowItWorksSection.tsx
 │   │   │   ├── PartnershipSection.tsx
 │   │   │   ├── TestimonialsSection.tsx
-│   │   │   ├── FaqSection.tsx
 │   │   │   └── ContactSection.tsx
 │   │   └── ui/
 │   │       ├── Button.tsx
@@ -650,7 +642,7 @@ data, dan utilitas tetap rapi.
     yang mengulang utility Tailwind.
 -   Gunakan Server Components secara default.
 -   Tambahkan `"use client"` hanya pada komponen yang membutuhkan
-    state/interaksi, seperti filter produk, menu mobile, dan FAQ.
+    state/interaksi, seperti filter produk dan menu mobile.
 -   Gunakan `next/image` untuk gambar lokal.
 -   Gunakan `next/font` untuk font.
 -   Gunakan `lucide-react` untuk ikon.
@@ -704,8 +696,9 @@ Pekerjaan dianggap selesai jika:
 -   [ ] Harga tampil dalam format Rupiah dan diberi label data contoh.
 -   [ ] CTA WhatsApp menggunakan nomor dummy dari konfigurasi.
 -   [ ] Tombol Tanya Produk menyertakan nama produk pada pesan WhatsApp.
--   [ ] FAQ accordion berfungsi.
--   [ ] Section Kemitraan tampil dengan 3 jenis kolaborasi, sub-bagian contoh Pelanggan & Brand Kuliner Mitra (berlabel data contoh), dan CTA WhatsApp kemitraan.
+-   [ ] Section Kemitraan tampil dengan 3 jenis kolaborasi, carousel logo Pelanggan & Brand Kuliner Mitra (logo saja, berlabel data contoh), dan CTA WhatsApp kemitraan.
+-   [ ] Footer ringkas tanpa ruang kosong berlebih.
+-   [ ] Tidak ada section FAQ.
 -   [ ] Tidak ada link atau tombol utama yang mati.
 -   [ ] Tidak ada klaim bisnis, testimoni, atau angka yang disajikan
     sebagai fakta.

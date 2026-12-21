@@ -12,25 +12,29 @@ function formatPhone(raw: string) {
   return `+62 ${local.slice(0, 3)}-${local.slice(3, 7)}-${local.slice(7)}`;
 }
 
+const headingCls = "mb-3 text-xs font-bold uppercase tracking-[0.16em] text-harvest-yellow";
+const linkCls = "text-sm text-white/80 transition-colors hover:text-harvest-yellow";
+
 export function Footer() {
   return (
-    <footer id="kontak" aria-labelledby="footer-heading" className="relative overflow-hidden bg-deep-green text-white">
-      <div className="pointer-events-none absolute inset-0 bg-weave-light" aria-hidden="true" />
+    <footer id="kontak" aria-labelledby="footer-heading" className="relative bg-deep-green text-white">
       <h2 id="footer-heading" className="sr-only">
         Kontak dan informasi {siteConfig.name}
       </h2>
 
-      <div className="container relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
-        <div className="flex flex-col gap-5 lg:col-span-5">
-          <span className="inline-flex w-fit rounded-full bg-white p-1.5">
-            <Logo size={88} />
-          </span>
-          <p className="max-w-sm text-white/80">{siteConfig.description}</p>
+      <div className="container grid gap-8 py-10 md:grid-cols-3 md:gap-10">
+        {/* Brand */}
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <Logo size={52} />
+            <span className="text-lg font-extrabold">{siteConfig.name}</span>
+          </div>
+          <p className="max-w-xs text-sm text-white/75">{siteConfig.description}</p>
           <div className="flex gap-2">
             {socialLinks.map(({ label, href }) => {
               const Icon = socialIcon[label];
               const cls =
-                "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 transition-colors";
+                "inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 transition-colors";
               return href ? (
                 <a
                   key={label}
@@ -40,7 +44,7 @@ export function Footer() {
                   aria-label={label}
                   className={`${cls} hover:bg-white/10`}
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </a>
               ) : (
                 <span
@@ -49,7 +53,7 @@ export function Footer() {
                   title={`${label} (segera hadir)`}
                   className={`${cls} cursor-not-allowed opacity-50`}
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only">{label} (belum tersedia)</span>
                 </span>
               );
@@ -57,15 +61,13 @@ export function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Navigasi cepat" className="lg:col-span-3">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-harvest-yellow">Navigasi</h3>
-          <ul className="flex flex-col gap-1">
+        {/* Navigasi */}
+        <nav aria-label="Navigasi cepat">
+          <h3 className={headingCls}>Navigasi</h3>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
             {siteConfig.navigation.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-[40px] items-center rounded-lg text-white/80 transition-colors hover:text-harvest-yellow"
-                >
+                <Link href={item.href} className={linkCls}>
                   {item.label}
                 </Link>
               </li>
@@ -73,48 +75,40 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div className="lg:col-span-4">
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-harvest-yellow">Kontak</h3>
-          <ul className="flex flex-col gap-3">
+        {/* Kontak */}
+        <div>
+          <h3 className={headingCls}>Kontak</h3>
+          <ul className="flex flex-col gap-2.5">
             <li>
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-2xl border border-white/15 p-3 transition-colors hover:bg-white/5"
+                className={`inline-flex items-center gap-2.5 ${linkCls}`}
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-harvest-yellow text-deep-green">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-xs text-white/60">WhatsApp</span>
-                  <span className="font-semibold group-hover:text-harvest-yellow">
-                    {formatPhone(siteConfig.whatsappNumber)}
-                  </span>
+                <MessageCircle className="h-4 w-4 shrink-0 text-harvest-yellow" aria-hidden="true" />
+                <span>
+                  <span className="sr-only">WhatsApp: </span>
+                  {formatPhone(siteConfig.whatsappNumber)}
                 </span>
               </a>
             </li>
             <li>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="group flex items-center gap-3 rounded-2xl border border-white/15 p-3 transition-colors hover:bg-white/5"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-harvest-yellow text-deep-green">
-                  <Mail className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-xs text-white/60">Email</span>
-                  <span className="font-semibold group-hover:text-harvest-yellow">{siteConfig.email}</span>
+              <a href={`mailto:${siteConfig.email}`} className={`inline-flex items-center gap-2.5 ${linkCls}`}>
+                <Mail className="h-4 w-4 shrink-0 text-harvest-yellow" aria-hidden="true" />
+                <span>
+                  <span className="sr-only">Email: </span>
+                  {siteConfig.email}
                 </span>
               </a>
             </li>
           </ul>
-          <p className="mt-3 text-xs text-white/50">Kontak di atas merupakan data contoh.</p>
+          <p className="mt-2 text-xs text-white/50">Kontak di atas merupakan data contoh.</p>
         </div>
       </div>
 
-      <div className="relative border-t border-white/10">
-        <p className="container py-6 text-center text-sm text-white/70">
+      <div className="border-t border-white/10">
+        <p className="container py-4 text-center text-xs text-white/60">
           © 2026 Segar Lokal.id. Seluruh hak cipta dilindungi.
         </p>
       </div>

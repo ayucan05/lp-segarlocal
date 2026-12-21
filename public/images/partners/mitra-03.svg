@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="96" viewBox="0 0 240 96" role="img" aria-label="Logo placeholder Katering Mitra Contoh">
+  <path d="M22 60h52" stroke="#C2410C" stroke-width="4" stroke-linecap="round"/>
+  <path d="M26 56a22 22 0 0 1 44 0z" fill="#F97316"/>
+  <circle cx="48" cy="30" r="4" fill="#C2410C"/>
+  <text x="86" y="50" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" letter-spacing="1" fill="#9A3412">KATERING</text>
+  <text x="86" y="68" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="3" fill="#78716C">MITRA CONTOH</text>
+</svg>

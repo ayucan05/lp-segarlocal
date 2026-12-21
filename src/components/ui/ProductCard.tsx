@@ -40,7 +40,7 @@ export function ProductCard({ product }: { product: ProductWithAsset }) {
           src={product.image}
           alt={`Foto contoh ${product.name} segar`}
           fill
-          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition duration-500 group-hover:scale-105"
           available={product.imageAvailable}
           fallback={<ProductImageFallback product={product} />}
@@ -52,7 +52,7 @@ export function ProductCard({ product }: { product: ProductWithAsset }) {
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+      <div className="flex flex-1 flex-col gap-3 p-5">
         <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-leaf-green/10 px-2.5 py-1 text-xs font-semibold text-brand-green">
           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
           {product.category}
@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: ProductWithAsset }) {
         <h3 className="text-xl">{product.name}</h3>
         <p className="text-sm text-text-muted">{product.description}</p>
 
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
+        <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
           <p className="flex flex-col">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
               Harga contoh
@@ -73,7 +73,7 @@ export function ProductCard({ product }: { product: ProductWithAsset }) {
             href={getWhatsAppUrl(getProductMessage(product.name))}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonClasses("primary", "md")}
+            className={buttonClasses("primary", "md", "w-full")}
             aria-label={`Tanya produk ${product.name} via WhatsApp`}
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />

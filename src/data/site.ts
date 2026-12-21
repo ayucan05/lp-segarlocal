@@ -111,26 +111,21 @@ export const partnerships: {
   },
 ];
 
-export type PartnerBrandIcon = "utensils" | "coffee" | "chef-hat" | "store" | "sprout" | "users";
-
 /**
- * DATA DUMMY PELANGGAN & BRAND KULINER MITRA — bukan daftar mitra nyata.
- * Set `showPartnerShowcase` ke `false` untuk menyembunyikan sub-bagian ini
- * pada versi publik, atau ganti dengan nama/logo mitra asli.
+ * DATA DUMMY LOGO PELANGGAN & BRAND KULINER MITRA — bukan mitra nyata.
+ * Hanya logo yang ditampilkan (carousel); `name` dipakai sebagai alt text.
+ * Ganti file di /public/images/partners/ dengan logo mitra asli (dengan izin),
+ * atau set `showPartnerShowcase` ke `false` untuk menyembunyikannya.
  */
 export const showPartnerShowcase = true;
 
-export const partnerBrands: {
-  name: string;
-  category: string;
-  icon: PartnerBrandIcon;
-}[] = [
-  { name: "Dapur Nusantara Contoh", category: "Restoran", icon: "utensils" },
-  { name: "Kopi & Bistro Contoh", category: "Kafe", icon: "coffee" },
-  { name: "Katering Sehat Contoh", category: "Katering", icon: "chef-hat" },
-  { name: "Warung Segar Contoh", category: "Usaha Kuliner", icon: "store" },
-  { name: "Kelompok Tani Contoh", category: "Mitra Petani", icon: "sprout" },
-  { name: "Komunitas Dapur Contoh", category: "Komunitas", icon: "users" },
+export const partnerBrands: { name: string; logo: string }[] = [
+  { name: "Restoran Mitra Contoh", logo: "/images/partners/mitra-01.svg" },
+  { name: "Kafe Mitra Contoh", logo: "/images/partners/mitra-02.svg" },
+  { name: "Katering Mitra Contoh", logo: "/images/partners/mitra-03.svg" },
+  { name: "Usaha Kuliner Mitra Contoh", logo: "/images/partners/mitra-04.svg" },
+  { name: "Kelompok Tani Mitra Contoh", logo: "/images/partners/mitra-05.svg" },
+  { name: "Komunitas Mitra Contoh", logo: "/images/partners/mitra-06.svg" },
 ];
 
 /**
@@ -155,29 +150,6 @@ export const testimonials = [
     quote: "Katalog membantu kami mengenali pilihan produk.",
     name: "Pelanggan Contoh 03",
     role: "Data testimoni dummy",
-  },
-];
-
-export const faqs = [
-  {
-    question: "Produk apa saja yang tersedia?",
-    answer:
-      "Silakan lihat katalog contoh pada website. Untuk daftar produk yang tersedia saat ini, hubungi tim Segar Lokal.id.",
-  },
-  {
-    question: "Bagaimana cara menanyakan harga dan ketersediaan?",
-    answer:
-      "Klik tombol WhatsApp dan kirim produk serta jumlah kebutuhan. Tim dapat membantu memberikan informasi lebih lanjut.",
-  },
-  {
-    question: "Apakah bisa untuk kebutuhan usaha?",
-    answer:
-      "Silakan sampaikan jenis usaha dan kebutuhan produk melalui WhatsApp agar dapat didiskusikan lebih lanjut.",
-  },
-  {
-    question: "Bagaimana cara melakukan pemesanan?",
-    answer:
-      "Mulai dengan menghubungi tim melalui WhatsApp untuk mengonfirmasi produk, harga, dan detail pesanan.",
   },
 ];
 
