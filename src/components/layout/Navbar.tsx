@@ -10,9 +10,11 @@ import { buttonClasses } from "@/components/ui/Button";
 type NavbarProps = {
   /** Logo dirender di server (cek ketersediaan file) lalu diteruskan ke sini. */
   logo: ReactNode;
+  storeName?: string;
+  phone?: string | null;
 };
 
-export function Navbar({ logo }: NavbarProps) {
+export function Navbar({ logo, storeName = siteConfig.name, phone }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -53,7 +55,7 @@ export function Navbar({ logo }: NavbarProps) {
         <Link
           href="#beranda"
           className="shrink-0 rounded-full"
-          aria-label={`${siteConfig.name} — kembali ke beranda`}
+          aria-label={`${storeName} — kembali ke beranda`}
           onClick={() => setOpen(false)}
         >
           {logo}
@@ -74,7 +76,7 @@ export function Navbar({ logo }: NavbarProps) {
 
         <div className="flex items-center gap-2">
           <a
-            href={getWhatsAppUrl()}
+            href={getWhatsAppUrl(undefined, phone)}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonClasses("primary", "md", "hidden sm:inline-flex")}
@@ -110,7 +112,7 @@ export function Navbar({ logo }: NavbarProps) {
             ))}
             <li className="pt-2">
               <a
-                href={getWhatsAppUrl()}
+                href={getWhatsAppUrl(undefined, phone)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}

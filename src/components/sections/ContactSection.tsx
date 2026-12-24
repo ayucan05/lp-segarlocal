@@ -2,7 +2,7 @@ import { Leaf, Sprout } from "lucide-react";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 /** Section CTA (H): ajakan konsultasi via WhatsApp. */
-export function ContactSection() {
+export function ContactSection({ phone }: { phone?: string | null }) {
   return (
     <section id="konsultasi" aria-labelledby="cta-heading" className="py-16 lg:py-20">
       <div className="container">
@@ -23,7 +23,7 @@ export function ContactSection() {
             <p className="text-lg text-white/85">
               Ceritakan kebutuhanmu. Kami siap membantu memberikan informasi produk dan penawaran.
             </p>
-            <WhatsAppButton variant="yellow" size="lg" className="mt-2">
+            <WhatsAppButton phone={phone} variant="yellow" size="lg" className="mt-2">
               Mulai Konsultasi
             </WhatsAppButton>
           </div>

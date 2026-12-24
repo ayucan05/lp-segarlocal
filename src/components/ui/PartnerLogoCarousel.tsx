@@ -1,6 +1,9 @@
 import Image from "next/image";
-import { partnerBrands } from "@/data/site";
-import { publicAssetExists } from "@/lib/assets";
+
+export type PartnerLogoItem = {
+  name: string;
+  logo: string;
+};
 
 /**
  * Carousel logo mitra (marquee tak berujung, CSS-only).
@@ -8,8 +11,7 @@ import { publicAssetExists } from "@/lib/assets";
  * - Berhenti saat di-hover/fokus.
  * - prefers-reduced-motion: animasi mati, deretan logo dapat digulir manual.
  */
-export function PartnerLogoCarousel() {
-  const logos = partnerBrands.filter((b) => publicAssetExists(b.logo));
+export function PartnerLogoCarousel({ logos }: { logos: PartnerLogoItem[] }) {
   if (logos.length === 0) return null;
 
   const renderList = (hidden: boolean) => (
@@ -19,7 +21,7 @@ export function PartnerLogoCarousel() {
     >
       {logos.map((brand) => (
         <li
-          key={brand.logo}
+          key={`${brand.name}-${brand.logo}`}
           className="flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl border border-border bg-white px-6 shadow-soft transition duration-300 hover:border-leaf-green/40 hover:shadow-lift"
         >
           <Image
@@ -27,6 +29,7 @@ export function PartnerLogoCarousel() {
             alt={hidden ? "" : `Logo ${brand.name}`}
             width={240}
             height={96}
+            loading="lazy"
             unoptimized
             className="h-14 w-auto object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
           />

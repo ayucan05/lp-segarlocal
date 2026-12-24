@@ -1,13 +1,16 @@
 import { siteConfig } from "@/data/site";
+import { buildWhatsAppUrl } from "./segarlokalApi";
 
-/** Membuat URL wa.me dengan pesan yang sudah terisi. Nomor dari siteConfig (DUMMY). */
-export function getWhatsAppUrl(message: string = siteConfig.whatsappMessage): string {
-  const phone = siteConfig.whatsappNumber; // nomor dummy, ganti sebelum publikasi
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+/** Membuat URL wa.me dengan pesan dan nomor WA dari branding API (fallback ke siteConfig). */
+export function getWhatsAppUrl(
+  message: string = siteConfig.whatsappMessage,
+  phone?: string | null,
+): string {
+  return buildWhatsAppUrl(phone || siteConfig.whatsappNumber, message);
 }
 
 export function getProductMessage(productName: string): string {
-  return `Halo Segar Lokal.id, saya ingin bertanya tentang ${productName}. Berapa harga dan ketersediaannya?`;
+  return `Halo SegarLokal.id, saya ingin menanyakan ketersediaan dan harga terbaru untuk produk *${productName}*.`;
 }
 
 export function getPartnershipMessage(partnerType?: string): string {

@@ -5,6 +5,7 @@ import { ButtonLink } from "./Button";
 
 type WhatsAppButtonProps = {
   message?: string;
+  phone?: string | null;
   children?: ReactNode;
   variant?: "primary" | "secondary" | "yellow" | "ghost-light";
   size?: "md" | "lg";
@@ -12,9 +13,10 @@ type WhatsAppButtonProps = {
   ariaLabel?: string;
 };
 
-/** Membuka chat WhatsApp (nomor DUMMY dari siteConfig) di tab baru. */
+/** Membuka chat WhatsApp di tab baru menggunakan nomor dari branding API (fallback ke siteConfig). */
 export function WhatsAppButton({
   message,
+  phone,
   children = "Hubungi Kami",
   variant = "primary",
   size = "md",
@@ -23,7 +25,7 @@ export function WhatsAppButton({
 }: WhatsAppButtonProps) {
   return (
     <ButtonLink
-      href={getWhatsAppUrl(message)}
+      href={getWhatsAppUrl(message, phone)}
       external
       variant={variant}
       size={size}

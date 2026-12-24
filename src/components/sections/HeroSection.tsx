@@ -38,7 +38,7 @@ function HeroCollage() {
   );
 }
 
-export function HeroSection() {
+export function HeroSection({ phone }: { phone?: string | null }) {
   const heroAvailable = publicAssetExists(HERO_IMAGE);
 
   return (
@@ -72,7 +72,7 @@ export function HeroSection() {
               Jelajahi Produk
               <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
             </ButtonLink>
-            <WhatsAppButton variant="secondary" size="lg">
+            <WhatsAppButton phone={phone} variant="secondary" size="lg">
               Konsultasi via WhatsApp
             </WhatsAppButton>
           </div>

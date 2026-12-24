@@ -1,7 +1,7 @@
 import { ArrowUpRight, Handshake, Info, Sprout, Store, Users } from "lucide-react";
 import { partnerships, showPartnerShowcase, type PartnershipIcon } from "@/data/site";
 import { getPartnershipMessage, getWhatsAppUrl } from "@/lib/whatsapp";
-import { PartnerLogoCarousel } from "@/components/ui/PartnerLogoCarousel";
+import { PartnerLogoCarousel, type PartnerLogoItem } from "@/components/ui/PartnerLogoCarousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
@@ -11,7 +11,17 @@ const icons: Record<PartnershipIcon, typeof Sprout> = {
   users: Users,
 };
 
-export function PartnershipSection() {
+type PartnershipSectionProps = {
+  partnerLogos: PartnerLogoItem[];
+  isLivePartners: boolean;
+  phone?: string | null;
+};
+
+export function PartnershipSection({
+  partnerLogos,
+  isLivePartners,
+  phone,
+}: PartnershipSectionProps) {
   return (
     <section id="kemitraan" aria-labelledby="partnership-heading" className="relative py-16 lg:py-24">
       <div className="container">
@@ -45,7 +55,7 @@ export function PartnershipSection() {
 
                   <div className="border-t border-border pt-4">
                     <a
-                      href={getWhatsAppUrl(getPartnershipMessage(item.title))}
+                      href={getWhatsAppUrl(getPartnershipMessage(item.title), phone)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand-green transition-colors hover:text-deep-green"
@@ -61,24 +71,29 @@ export function PartnershipSection() {
           })}
         </ul>
 
-        {showPartnerShowcase && (
+        {showPartnerShowcase && partnerLogos.length > 0 && (
           <div className="mt-14">
             <div className="flex flex-col items-center gap-3 text-center">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">Pelanggan &amp; Mitra</p>
               <h3 className="text-2xl sm:text-3xl">Brand Kuliner &amp; Mitra Kami</h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-harvest-yellow bg-soft-yellow px-3 py-1 text-xs font-bold text-deep-green">
-                <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                Logo contoh
-              </span>
+              {!isLivePartners && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-harvest-yellow bg-soft-yellow px-3 py-1 text-xs font-bold text-deep-green">
+                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  Logo contoh
+                </span>
+              )}
             </div>
 
             <div className="mt-8">
-              <PartnerLogoCarousel />
+              <PartnerLogoCarousel logos={partnerLogos} />
             </div>
 
-            <p className="mt-4 text-center text-xs text-text-muted">
-              * Logo di atas merupakan placeholder dan akan diganti dengan logo mitra asli.
-            </p>
+            {!isLivePartners && (
+              <p className="mt-4 text-center text-xs text-text-muted">
+                * Logo di atas merupakan placeholder dan akan otomatis terganti saat logo mitra diunggah melalui Admin
+                Panel.
+              </p>
+            )}
           </div>
         )}
 
@@ -96,6 +111,7 @@ export function PartnershipSection() {
             </div>
           </div>
           <WhatsAppButton
+            phone={phone}
             message={getPartnershipMessage()}
             size="lg"
             className="shrink-0"

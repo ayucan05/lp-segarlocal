@@ -5,7 +5,7 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 const stepIcons = [ShoppingBasket, MessageCircle, CheckCircle2];
 
-export function HowItWorksSection() {
+export function HowItWorksSection({ phone }: { phone?: string | null }) {
   return (
     <section id="cara-kerja" aria-labelledby="how-heading" className="bg-white py-16 lg:py-24">
       <div className="container">
@@ -44,7 +44,7 @@ export function HowItWorksSection() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <WhatsAppButton size="lg">Mulai Bertanya</WhatsAppButton>
+          <WhatsAppButton phone={phone} size="lg">Mulai Bertanya</WhatsAppButton>
         </div>
       </div>
     </section>

@@ -3,8 +3,16 @@ import { siteConfig } from "@/data/site";
 import { Logo } from "@/components/ui/Logo";
 import { Navbar } from "./Navbar";
 
+type HeaderProps = {
+  storeName?: string;
+  logoUrl?: string | null;
+  phone?: string | null;
+};
+
 /** Announcement bar + navbar sticky. Logo dicek di server, interaksi di client. */
-export function Header() {
+export function Header({ storeName, logoUrl, phone }: HeaderProps) {
+  const brandName = storeName || siteConfig.name;
+
   return (
     <>
       <div className="hidden bg-soft-yellow sm:block">
@@ -13,7 +21,11 @@ export function Header() {
           {siteConfig.announcement}
         </p>
       </div>
-      <Navbar logo={<Logo size={52} priority />} />
+      <Navbar
+        logo={<Logo size={52} priority src={logoUrl} alt={`Logo ${brandName}`} />}
+        storeName={brandName}
+        phone={phone}
+      />
     </>
   );
 }

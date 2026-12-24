@@ -1,21 +1,35 @@
-import { Apple, Carrot, Leaf, MessageCircle, Package } from "lucide-react";
-import type { Product, ProductCategory } from "@/data/products";
+import { Apple, Carrot, Flame, Leaf, MessageCircle, Package, Sprout } from "lucide-react";
 import { formatPrice } from "@/lib/formatCurrency";
 import { getProductMessage, getWhatsAppUrl } from "@/lib/whatsapp";
 import { buttonClasses } from "./Button";
 import { ImageWithFallback } from "./ImageWithFallback";
 
-export type ProductWithAsset = Product & { imageAvailable: boolean };
-
-const categoryIcon: Record<ProductCategory, typeof Leaf> = {
-  "Sayuran Daun": Leaf,
-  "Sayuran Buah": Apple,
-  "Umbi & Akar": Carrot,
-  Lainnya: Package,
+export type CatalogProduct = {
+  id: string;
+  name: string;
+  slug: string;
+  category: string;
+  categorySlug: string;
+  description: string;
+  price: number;
+  unit: string;
+  image: string | null;
+  imageAvailable: boolean;
+  featured?: boolean;
 };
 
-function ProductImageFallback({ product }: { product: Product }) {
-  const Icon = categoryIcon[product.category];
+function getCategoryIcon(category: string) {
+  const lower = category.toLowerCase();
+  if (lower.includes("cabai")) return Flame;
+  if (lower.includes("buah")) return Apple;
+  if (lower.includes("umbi") || lower.includes("akar") || lower.includes("rempah")) return Carrot;
+  if (lower.includes("batang") || lower.includes("bumbu")) return Sprout;
+  if (lower.includes("daun") || lower.includes("sayur")) return Leaf;
+  return Package;
+}
+
+function ProductImageFallback({ product }: { product: CatalogProduct }) {
+  const Icon = getCategoryIcon(product.category);
   return (
     <div
       role="img"
@@ -25,24 +39,32 @@ function ProductImageFallback({ product }: { product: Product }) {
       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-soft">
         <Icon className="h-8 w-8" aria-hidden="true" />
       </span>
-      <span className="text-sm font-bold text-deep-green">{product.name}</span>
+      <span className="px-4 text-center text-sm font-bold text-deep-green">{product.name}</span>
     </div>
   );
 }
 
-export function ProductCard({ product }: { product: ProductWithAsset }) {
-  const Icon = categoryIcon[product.category];
+type ProductCardProps = {
+  product: CatalogProduct;
+  phone?: string | null;
+  isLiveData?: boolean;
+};
+
+export function ProductCard({ product, phone, isLiveData = false }: ProductCardProps) {
+  const Icon = getCategoryIcon(product.category);
+  const isRemote = Boolean(product.image && /^https?:\/\//i.test(product.image));
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/3] overflow-hidden bg-cream">
         <ImageWithFallback
-          src={product.image}
-          alt={`Foto contoh ${product.name} segar`}
+          src={product.image || "/images/segarlokal-logo.jpg"}
+          alt={`Foto ${product.name} segar`}
           fill
           sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
+          unoptimized={isRemote}
           className="object-cover transition duration-500 group-hover:scale-105"
-          available={product.imageAvailable}
+          available={Boolean(product.image) && product.imageAvailable}
           fallback={<ProductImageFallback product={product} />}
         />
         {product.featured && (
@@ -63,14 +85,14 @@ export function ProductCard({ product }: { product: ProductWithAsset }) {
         <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
           <p className="flex flex-col">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-text-muted">
-              Harga contoh
+              {isLiveData ? "Harga" : "Harga contoh"}
             </span>
             <span className="text-lg font-extrabold text-deep-green">
               {formatPrice(product.price, product.unit)}
             </span>
           </p>
           <a
-            href={getWhatsAppUrl(getProductMessage(product.name))}
+            href={getWhatsAppUrl(getProductMessage(product.name), phone)}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonClasses("primary", "md", "w-full")}
