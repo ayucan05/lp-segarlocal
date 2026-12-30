@@ -55,6 +55,9 @@ emblem lingkaran kuning dengan tulisan hijau dan ilustrasi daun.
     besar.
 -   Background putih pada file logo dapat tetap terlihat; jangan
     memaksakan transparansi jika file sumber tidak memilikinya.
+-   **Favicon browser:** gunakan logo toko (otomatis dari API branding
+    `store_logo_url` dengan fallback `public/images/segarlokal-logo.jpg`)
+    untuk `icon`, `shortcut`, dan `apple` pada metadata halaman.
 
 ### Palet warna
 
@@ -316,6 +319,18 @@ Footer dibuat **ringkas dan rapat**, tanpa ruang kosong berlebih:
 -   Bar copyright tipis di bawah:
     `© 2026 Segar Lokal.id. Seluruh hak cipta dilindungi.`
 
+### L. Tombol WhatsApp Mengambang (Floating Button)
+
+-   Tampilkan tombol lingkaran berisi logo WhatsApp secara mengambang
+    (`fixed`) di **pojok kiri bawah** layar agar pengunjung selalu dapat
+    menghubungi penjual dari bagian mana pun pada halaman.
+-   Mengarahkan pengunjung langsung ke WhatsApp penjual (`wa.me`) dengan
+    pesan sapaan default (menggunakan nomor dari API branding atau
+    fallback konfigurasi).
+-   Dilengkapi `aria-label` yang jelas, tooltip singkat saat hover pada
+    layar besar, kontras tinggi, serta ukuran minimal 52--56px agar
+    nyaman disentuh di mobile tanpa menutupi konten utama.
+
 ------------------------------------------------------------------------
 
 ## 5. Data dummy
@@ -552,7 +567,8 @@ export const testimonials = [
 3.  Filter kategori produk bekerja tanpa reload.
 4.  Tombol `Tanya Produk` membuka WhatsApp dengan pesan yang sudah
     berisi nama produk.
-5.  Tombol WhatsApp umum membuka chat dengan pesan default.
+5.  Tombol WhatsApp umum (termasuk logo WhatsApp mengambang di pojok
+    kiri bawah) membuka chat penjual dengan pesan default.
 6.  Carousel logo mitra berjalan otomatis, berhenti saat hover/fokus,
     dan menghormati `prefers-reduced-motion`.
 7.  Tombol CTA mengarah ke section atau WhatsApp yang sesuai, termasuk
@@ -618,7 +634,8 @@ segarlokal-landing/
 │   │       ├── Button.tsx
 │   │       ├── SectionHeading.tsx
 │   │       ├── ProductCard.tsx
-│   │       └── WhatsAppButton.tsx
+│   │       ├── WhatsAppButton.tsx
+│   │       └── FloatingWhatsApp.tsx
 │   ├── data/
 │   │   ├── products.ts
 │   │   └── site.ts
@@ -650,7 +667,8 @@ data, dan utilitas tetap rapi.
 -   Jangan membuat autentikasi atau dashboard admin pada tahap ini.
 -   Jangan memakai data eksternal atau API.
 -   Pastikan tidak ada error TypeScript, lint, atau console error.
--   Tambahkan metadata SEO: title, description, Open Graph dasar.
+-   Tambahkan metadata SEO: title, description, Open Graph dasar, serta
+    favicon (`icons`) yang menggunakan logo toko.
 -   Gunakan
     `Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 })`
     untuk format harga.
@@ -698,12 +716,13 @@ Pekerjaan dianggap selesai jika:
 -   [ ] Tombol Tanya Produk menyertakan nama produk pada pesan WhatsApp.
 -   [ ] Section Kemitraan tampil dengan 3 jenis kolaborasi, carousel logo Pelanggan & Brand Kuliner Mitra (logo saja, berlabel data contoh), dan CTA WhatsApp kemitraan.
 -   [ ] Footer ringkas tanpa ruang kosong berlebih.
+-   [ ] Logo WhatsApp mengambang tampil di pojok kiri bawah dan mengarah ke WhatsApp penjual.
 -   [ ] Tidak ada section FAQ.
 -   [ ] Tidak ada link atau tombol utama yang mati.
 -   [ ] Tidak ada klaim bisnis, testimoni, atau angka yang disajikan
     sebagai fakta.
 -   [ ] Tidak ada error TypeScript, lint, atau runtime.
--   [ ] Metadata SEO tersedia.
+-   [ ] Metadata SEO dan favicon menggunakan logo toko tersedia.
 
 ------------------------------------------------------------------------
 

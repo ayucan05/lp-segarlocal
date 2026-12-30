@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/data/site";
+import { getStoreBranding, resolveAssetUrl } from "@/lib/segarlokalApi";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -11,33 +12,53 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const title = "Segar Lokal.id — Pilihan Segar dari Lokal";
-const description =
+const defaultDescription =
   "Temukan pilihan sayuran dan hasil pangan lokal untuk kebutuhan rumah dan usaha kuliner.";
 
-export const metadata: Metadata = {
-  // Ganti dengan domain produksi sebelum publikasi.
-  metadataBase: new URL("https://segarlokal.id"),
-  title,
-  description,
-  applicationName: siteConfig.name,
-  keywords: ["sayuran segar", "hasil pangan lokal", "sayur lokal", "pemasok sayuran", "Segar Lokal.id"],
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: siteConfig.name,
+export async function generateMetadata(): Promise<Metadata> {
+  let storeName = siteConfig.name;
+  let logoUrl = siteConfig.logo;
+
+  try {
+    const branding = await getStoreBranding();
+    if (branding?.store_name) storeName = branding.store_name;
+    const resolvedLogo = resolveAssetUrl(branding?.store_logo_url);
+    if (resolvedLogo) logoUrl = resolvedLogo;
+  } catch {
+    // Fallback ke logo dan nama lokal bila API belum dapat diakses.
+  }
+
+  const title = `${storeName} — Pilihan Segar dari Lokal`;
+
+  return {
+    // Ganti dengan domain produksi sebelum publikasi.
+    metadataBase: new URL("https://segarlokal.id"),
     title,
-    description,
-    url: "/",
-    images: [{ url: siteConfig.logo, alt: `Logo ${siteConfig.name}` }],
-  },
-  twitter: {
-    card: "summary",
-    title,
-    description,
-  },
-  themeColor: "#237A24",
-};
+    description: defaultDescription,
+    applicationName: storeName,
+    keywords: ["sayuran segar", "hasil pangan lokal", "sayur lokal", "pemasok sayuran", storeName],
+    icons: {
+      icon: logoUrl,
+      shortcut: logoUrl,
+      apple: logoUrl,
+    },
+    openGraph: {
+      type: "website",
+      locale: "id_ID",
+      siteName: storeName,
+      title,
+      description: defaultDescription,
+      url: "/",
+      images: [{ url: logoUrl, alt: `Logo ${storeName}` }],
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description: defaultDescription,
+    },
+    themeColor: "#237A24",
+  };
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

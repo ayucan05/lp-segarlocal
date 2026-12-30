@@ -9,6 +9,7 @@ import { PartnershipSection } from "@/components/sections/PartnershipSection";
 import type { CatalogCategory } from "@/components/sections/ProductCatalog";
 import { ProductSection } from "@/components/sections/ProductSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
+import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
 import type { PartnerLogoItem } from "@/components/ui/PartnerLogoCarousel";
 import type { CatalogProduct } from "@/components/ui/ProductCard";
 import { productCategories, products as fallbackProducts } from "@/data/products";
@@ -162,6 +163,7 @@ export default async function HomePage() {
         address={storeAddress}
         isLiveBranding={isLiveBranding}
       />
+      <FloatingWhatsApp phone={storePhone} />
     </>
   );
 }
