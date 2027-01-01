@@ -19,12 +19,12 @@ export const siteConfig = {
   announcement:
     "Temukan pilihan hasil pangan lokal yang segar untuk kebutuhan harianmu.",
   navigation: [
-    { label: "Beranda", href: "#beranda" },
-    { label: "Tentang Kami", href: "#tentang" },
-    { label: "Produk", href: "#produk" },
-    { label: "Cara Kerja", href: "#cara-kerja" },
-    { label: "Kemitraan", href: "#kemitraan" },
-    { label: "Kontak", href: "#kontak" },
+    { label: "Beranda", href: "/#beranda" },
+    { label: "Tentang Kami", href: "/#tentang" },
+    { label: "Produk", href: "/#produk" },
+    { label: "Cara Kerja", href: "/#cara-kerja" },
+    { label: "Kemitraan", href: "/#kemitraan" },
+    { label: "Kontak", href: "/#kontak" },
   ] satisfies NavItem[],
 };
 

@@ -210,15 +210,26 @@ dapat disesuaikan sebelum publikasi.
 -   Judul: **Pilihan Produk Segar**
 -   Deskripsi:
     `Lihat beberapa contoh produk yang dapat menjadi pilihan untuk kebutuhan dapurmu.`
--   Kategori filter: Semua, Sayuran Daun, Sayuran Buah, Umbi & Akar,
-    Lainnya.
+-   Kategori filter ditampilkan dalam bentuk **carousel horizontal**
+    (marquee otomatis seperti carousel logo mitra, berhenti saat
+    di-hover/fokus, dengan efek fade di tepi kiri-kanan, dan dapat
+    digulir manual untuk `prefers-reduced-motion`). Kategori diambil
+    dinamis dari API `/api/categories` (fallback: Semua, Sayuran Daun,
+    Sayuran Buah, Umbi & Akar, Lainnya).
 -   Grid produk 4 kartu per baris di desktop (`lg`), 2 kolom tablet,
     1 kolom mobile. Karena kartu lebih ramping, harga ditampilkan di
     atas dan tombol `Tanya Produk` dibuat selebar kartu.
+-   Pada halaman utama (`/`), tampilkan maksimal **8 produk** (2 baris)
+    agar halaman tidak menumpuk. Jika jumlah produk lebih dari 8,
+    tampilkan tombol **Lihat Semua Produk** yang mengarah ke halaman
+    katalog terpisah `/produk` (membawa parameter `?category=` bila
+    kategori tertentu sedang aktif).
+-   **Halaman Katalog Lengkap (`/produk`):** menampilkan seluruh produk
+    dengan kotak pencarian, carousel filter kategori, tautan kembali ke
+    beranda, Header, Footer, dan tombol WhatsApp mengambang.
 -   Setiap kartu menampilkan gambar, nama, kategori, deskripsi singkat,
-    harga dummy, dan tombol `Tanya Produk`.
--   Beri label kecil `Data contoh` di area katalog atau catatan di
-    bawahnya.
+    harga (dengan label `Data contoh` bila menggunakan fallback), dan
+    tombol `Tanya Produk`.
 -   Filter kategori harus berfungsi di sisi client.
 
 ### G. Cara kerja
@@ -322,14 +333,15 @@ Footer dibuat **ringkas dan rapat**, tanpa ruang kosong berlebih:
 ### L. Tombol WhatsApp Mengambang (Floating Button)
 
 -   Tampilkan tombol lingkaran berisi logo WhatsApp secara mengambang
-    (`fixed`) di **pojok kiri bawah** layar agar pengunjung selalu dapat
-    menghubungi penjual dari bagian mana pun pada halaman.
+    (`fixed`) di **pojok kanan bawah** layar agar pengunjung selalu
+    dapat menghubungi penjual dari bagian mana pun pada halaman.
 -   Mengarahkan pengunjung langsung ke WhatsApp penjual (`wa.me`) dengan
     pesan sapaan default (menggunakan nomor dari API branding atau
     fallback konfigurasi).
--   Dilengkapi `aria-label` yang jelas, tooltip singkat saat hover pada
-    layar besar, kontras tinggi, serta ukuran minimal 52--56px agar
-    nyaman disentuh di mobile tanpa menutupi konten utama.
+-   Dilengkapi `aria-label` yang jelas, tooltip singkat di sebelah kiri
+    tombol saat hover pada layar besar, kontras tinggi, serta ukuran
+    minimal 52--56px agar nyaman disentuh di mobile tanpa menutupi
+    konten utama.
 
 ------------------------------------------------------------------------
 
@@ -564,11 +576,12 @@ export const testimonials = [
 
 1.  Navbar mengarah ke section yang benar dengan smooth scrolling.
 2.  Menu mobile dapat dibuka dan ditutup.
-3.  Filter kategori produk bekerja tanpa reload.
+3.  Filter kategori produk berbentuk carousel bekerja tanpa reload, dan
+    tombol `Lihat Semua Produk` mengarah ke halaman katalog `/produk`.
 4.  Tombol `Tanya Produk` membuka WhatsApp dengan pesan yang sudah
     berisi nama produk.
 5.  Tombol WhatsApp umum (termasuk logo WhatsApp mengambang di pojok
-    kiri bawah) membuka chat penjual dengan pesan default.
+    kanan bawah) membuka chat penjual dengan pesan default.
 6.  Carousel logo mitra berjalan otomatis, berhenti saat hover/fokus,
     dan menghormati `prefers-reduced-motion`.
 7.  Tombol CTA mengarah ke section atau WhatsApp yang sesuai, termasuk
@@ -616,7 +629,9 @@ segarlokal-landing/
 │   ├── app/
 │   │   ├── globals.css
 │   │   ├── layout.tsx
-│   │   └── page.tsx
+│   │   ├── page.tsx
+│   │   └── produk/
+│   │       └── page.tsx
 │   ├── components/
 │   │   ├── layout/
 │   │   │   ├── Navbar.tsx
@@ -710,13 +725,13 @@ Pekerjaan dianggap selesai jika:
 -   [ ] Palet kuning-hijau konsisten dengan identitas logo.
 -   [ ] Tampilan responsif pada mobile, tablet, dan desktop.
 -   [ ] Katalog membaca data dari `src/data/products.ts`.
--   [ ] Filter kategori produk berfungsi.
+-   [ ] Filter kategori produk berbentuk carousel berfungsi dan tombol Lihat Semua Produk mengarah ke halaman `/produk`.
 -   [ ] Harga tampil dalam format Rupiah dan diberi label data contoh.
 -   [ ] CTA WhatsApp menggunakan nomor dummy dari konfigurasi.
 -   [ ] Tombol Tanya Produk menyertakan nama produk pada pesan WhatsApp.
 -   [ ] Section Kemitraan tampil dengan 3 jenis kolaborasi, carousel logo Pelanggan & Brand Kuliner Mitra (logo saja, berlabel data contoh), dan CTA WhatsApp kemitraan.
 -   [ ] Footer ringkas tanpa ruang kosong berlebih.
--   [ ] Logo WhatsApp mengambang tampil di pojok kiri bawah dan mengarah ke WhatsApp penjual.
+-   [ ] Logo WhatsApp mengambang tampil di pojok kanan bawah dan mengarah ke WhatsApp penjual.
 -   [ ] Tidak ada section FAQ.
 -   [ ] Tidak ada link atau tombol utama yang mati.
 -   [ ] Tidak ada klaim bisnis, testimoni, atau angka yang disajikan

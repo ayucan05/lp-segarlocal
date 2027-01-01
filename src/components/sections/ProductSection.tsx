@@ -46,6 +46,7 @@ export function ProductSection({
           totalCount={totalCount}
           phone={phone}
           isLiveData={isLiveData}
+          maxItems={8}
         />
 
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-text-muted">

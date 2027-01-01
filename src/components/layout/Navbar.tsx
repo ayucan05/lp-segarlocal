@@ -53,7 +53,7 @@ export function Navbar({ logo, storeName = siteConfig.name, phone }: NavbarProps
     >
       <nav aria-label="Navigasi utama" className="container flex h-[72px] items-center justify-between gap-4">
         <Link
-          href="#beranda"
+          href="/#beranda"
           className="shrink-0 rounded-full"
           aria-label={`${storeName} — kembali ke beranda`}
           onClick={() => setOpen(false)}
