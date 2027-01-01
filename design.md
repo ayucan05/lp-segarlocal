@@ -210,10 +210,12 @@ dapat disesuaikan sebelum publikasi.
 -   Judul: **Pilihan Produk Segar**
 -   Deskripsi:
     `Lihat beberapa contoh produk yang dapat menjadi pilihan untuk kebutuhan dapurmu.`
--   Kategori filter ditampilkan dalam bentuk **carousel horizontal**
-    (marquee otomatis seperti carousel logo mitra, berhenti saat
-    di-hover/fokus, dengan efek fade di tepi kiri-kanan, dan dapat
-    digulir manual untuk `prefers-reduced-motion`). Kategori diambil
+-   Kategori filter ditampilkan dalam bentuk **carousel horizontal yang
+    bergerak otomatis ke samping sekaligus dapat di-scroll manual**
+    (menggunakan `scrollLeft` berulang, berhenti otomatis saat
+    di-hover/disentuh/difokus atau sesaat setelah diklik, dilengkapi
+    tombol panah kiri-kanan pada layar tablet/desktop, serta mematikan
+    gerak otomatis untuk `prefers-reduced-motion`). Kategori diambil
     dinamis dari API `/api/categories` (fallback: Semua, Sayuran Daun,
     Sayuran Buah, Umbi & Akar, Lainnya).
 -   Grid produk 4 kartu per baris di desktop (`lg`), 2 kolom tablet,

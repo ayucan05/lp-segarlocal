@@ -1,7 +1,7 @@
 "use client";
 
-import { ArrowRight, PackageOpen, Search, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, PackageOpen, Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { ProductCard, type CatalogProduct } from "@/components/ui/ProductCard";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
@@ -43,11 +43,72 @@ export function ProductCatalog({
 
   const [activeSlug, setActiveSlug] = useState<string>(validInitial);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isPausedRef = useRef(false);
+  const pauseTimerRef = useRef<number | null>(null);
 
   const allTabs = useMemo(
     () => [{ slug: "semua", name: "Semua", count: totalCount }, ...categories],
     [categories, totalCount],
   );
+
+  // Jeda sementara saat user mengklik kategori / tombol panah / geser sentuh
+  const pauseTemporarily = (ms = 2500) => {
+    isPausedRef.current = true;
+    if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
+    pauseTimerRef.current = window.setTimeout(() => {
+      isPausedRef.current = false;
+      pauseTimerRef.current = null;
+    }, ms);
+  };
+
+  // Auto-scroll horizontal halus (carousel bergerak ke samping) + tetap bisa di-scroll manual
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 36;
+
+    const step = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!isPausedRef.current && el.scrollWidth > el.clientWidth) {
+        el.scrollLeft += speedPxPerSec * dt;
+        const half = el.scrollWidth / 2;
+        if (half > 0 && el.scrollLeft >= half) {
+          el.scrollLeft -= half;
+        }
+      }
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
+    };
+  }, [allTabs.length]);
+
+  const scrollCategories = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    pauseTemporarily(2500);
+    const half = el.scrollWidth / 2;
+    const distance = Math.max(200, Math.round(el.clientWidth * 0.55));
+    if (direction === "left" && el.scrollLeft <= 10 && half > 0) {
+      el.scrollLeft += half;
+    }
+    el.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
 
   const activeCategoryName = useMemo(() => {
     if (activeSlug === "semua") return "Semua";
@@ -70,20 +131,23 @@ export function ProductCatalog({
   const visibleProducts = maxItems ? filtered.slice(0, maxItems) : filtered;
   const viewAllHref = activeSlug === "semua" ? "/produk" : `/produk?category=${encodeURIComponent(activeSlug)}`;
 
-  const renderCategoryList = (hidden: boolean) => (
+  const renderCategoryTrack = (duplicate: boolean) => (
     <div
-      className={`flex shrink-0 items-center gap-3 pr-3 ${hidden ? "motion-reduce:hidden" : ""}`}
-      aria-hidden={hidden || undefined}
+      className={`flex shrink-0 items-center gap-2.5 pr-2.5 ${duplicate ? "motion-reduce:hidden" : ""}`}
+      aria-hidden={duplicate || undefined}
     >
       {allTabs.map((tab) => {
         const isActive = activeSlug === tab.slug;
         return (
           <button
-            key={`${hidden ? "dup-" : ""}${tab.slug}`}
+            key={`${duplicate ? "dup-" : ""}${tab.slug}`}
             type="button"
-            tabIndex={hidden ? -1 : undefined}
+            tabIndex={duplicate ? -1 : undefined}
             aria-pressed={isActive}
-            onClick={() => setActiveSlug(tab.slug)}
+            onClick={() => {
+              setActiveSlug(tab.slug);
+              pauseTemporarily(2500);
+            }}
             className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-5 text-sm font-semibold transition-colors ${
               isActive
                 ? "border-brand-green bg-brand-green text-white shadow-soft"
@@ -138,16 +202,51 @@ export function ProductCatalog({
         </div>
       )}
 
-      {/* Carousel kategori produk (marquee otomatis seperti carousel logo mitra, berhenti saat hover/fokus) */}
-      <div
-        role="group"
-        aria-label="Filter kategori produk"
-        className="group relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] motion-reduce:overflow-x-auto"
-      >
-        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused] motion-reduce:animate-none">
-          {renderCategoryList(false)}
-          {renderCategoryList(true)}
+      {/* Carousel kategori produk: bergerak otomatis ke samping & tetap bisa di-scroll manual */}
+      <div className="relative flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => scrollCategories("left")}
+          aria-label="Geser kategori ke kiri"
+          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-white text-deep-green shadow-soft transition-colors hover:border-brand-green/40 hover:bg-soft-yellow sm:inline-flex"
+        >
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+
+        <div
+          ref={scrollRef}
+          role="group"
+          aria-label="Filter kategori produk"
+          onMouseEnter={() => {
+            isPausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            if (!pauseTimerRef.current) isPausedRef.current = false;
+          }}
+          onTouchStart={() => {
+            isPausedRef.current = true;
+          }}
+          onTouchEnd={() => pauseTemporarily(2000)}
+          onFocus={() => {
+            isPausedRef.current = true;
+          }}
+          onBlur={() => {
+            if (!pauseTimerRef.current) isPausedRef.current = false;
+          }}
+          className="flex flex-1 overflow-x-auto py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {renderCategoryTrack(false)}
+          {renderCategoryTrack(true)}
         </div>
+
+        <button
+          type="button"
+          onClick={() => scrollCategories("right")}
+          aria-label="Geser kategori ke kanan"
+          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-white text-deep-green shadow-soft transition-colors hover:border-brand-green/40 hover:bg-soft-yellow sm:inline-flex"
+        >
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
 
       <p className="sr-only" aria-live="polite">
